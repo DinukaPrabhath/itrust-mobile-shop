@@ -19,7 +19,7 @@
         .btn-danger { background:rgba(220,38,38,.15); color:#f87171; border:1px solid rgba(220,38,38,.35); } .btn-danger:hover { background:#dc2626; color:#fff; }
         .field { width:100%; padding:.6rem .9rem; border-radius:.6rem; background:#12141a; border:1px solid #2d3038; color:#fff; font-size:.9rem; }
         .field:focus { outline:none; border-color:#9ca3af; box-shadow:0 0 0 3px rgba(156,163,175,.2); }
-        .side-link { display:flex; align-items:center; gap:.75rem; padding:.65rem .9rem; border-radius:.6rem; color:#9ca3af; font-weight:500; font-size:.9rem; transition:all .15s; }
+        .side-link { display:flex; white-space:nowrap; align-items:center; gap:.75rem; padding:.65rem .9rem; border-radius:.6rem; color:#9ca3af; font-weight:500; font-size:.9rem; transition:all .15s; }
         .side-link:hover { background:rgba(255,255,255,.06); color:#fff; }
         .side-link.active { background:#fff; color:#111; font-weight:600; }
         th { text-align:left; font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; color:#9ca3af; font-weight:600; }
@@ -30,10 +30,10 @@
 <body class="min-h-screen text-white antialiased lg:flex">
 @php $active = fn ($p) => request()->is($p) ? 'active' : ''; @endphp
 
-<aside class="lg:fixed lg:inset-y-0 lg:w-64 flex lg:flex-col gap-2 p-4 border-b lg:border-b-0 lg:border-r border-white/5 bg-[#0b0c0e] overflow-x-auto">
-    <div class="hidden px-2 pt-2 pb-6 lg:block">
+<aside class="lg:fixed lg:inset-y-0 lg:w-64 flex flex-wrap lg:flex-nowrap lg:flex-col gap-1.5 lg:gap-2 p-3 lg:p-4 border-b lg:border-b-0 lg:border-r border-white/5 bg-[#0b0c0e]">
+    <div class="w-full px-2 pt-1 pb-2 lg:pt-2 lg:pb-6">
         <div class="text-lg font-extrabold">iTrust <span class="text-gray-400">Admin</span></div>
-        <div class="text-xs text-gray-500">{{ auth()->user()->name }}</div>
+        <div class="hidden text-xs text-gray-500 lg:block">{{ auth()->user()->name }}</div>
     </div>
     <a href="{{ route('dashboard') }}" class="side-link {{ $active('dashboard') }}">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10-2a1 1 0 011-1h4a1 1 0 011 1v6a1 1 0 01-1 1h-4a1 1 0 01-1-1v-6z"/></svg>
@@ -54,7 +54,8 @@
             <button type="submit" class="w-full side-link">Log out</button>
         </form>
     </div>
-    <form method="POST" action="{{ route('logout') }}" class="ml-auto lg:hidden">@csrf
+    <a href="{{ route('home') }}" class="side-link lg:hidden">Shop</a>
+    <form method="POST" action="{{ route('logout') }}" class="lg:hidden">@csrf
         <button class="side-link">Log out</button>
     </form>
 </aside>

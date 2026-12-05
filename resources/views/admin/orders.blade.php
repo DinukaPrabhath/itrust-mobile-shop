@@ -15,7 +15,7 @@
 </div>
 
 <div class="overflow-x-auto surface rounded-2xl">
-    <table class="w-full text-sm" id="orders-table">
+    <table class="w-full text-sm min-w-[760px]" id="orders-table">
         <thead>
             <tr class="border-b border-white/5">
                 <th class="px-5 py-4">Order</th><th class="px-5 py-4">Customer</th><th class="px-5 py-4">Items</th>

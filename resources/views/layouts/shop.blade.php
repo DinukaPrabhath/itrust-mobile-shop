@@ -35,6 +35,7 @@
         .nav-link { position:relative; color:#d1d5db; transition:color .2s; }
         .nav-link:hover, .nav-link.active { color:#fff; }
         .nav-link.active::after { content:''; position:absolute; left:0; right:0; bottom:-6px; height:2px; background:#fff; border-radius:2px; }
+        html, body { overflow-x: hidden; }
         @keyframes slidein { from { opacity:0; transform: translateY(-10px);} to { opacity:1; transform:none;} }
         .toast { animation: slidein .3s ease; }
     </style>
@@ -67,8 +68,9 @@
                     <span class="absolute top-0 right-0 flex items-center justify-center w-5 h-5 text-[11px] font-bold text-black bg-white rounded-full">{{ $cartCount }}</span>
                 @endif
             </a>
+            <div class="items-center hidden gap-3 md:flex">
             @auth
-                <a href="{{ route('dashboard') }}" class="hidden px-3 py-2 text-gray-300 transition sm:block hover:text-white">
+                <a href="{{ route('dashboard') }}" class="px-3 py-2 text-gray-300 transition hover:text-white">
                     {{ auth()->user()->user_type === 'admin' ? 'Admin' : 'My Account' }}
                 </a>
                 <form method="POST" action="{{ route('logout') }}">
@@ -79,8 +81,33 @@
                 <a href="{{ route('login') }}" class="px-3 py-2 text-gray-300 transition hover:text-white">Login</a>
                 <a href="{{ route('register') }}" class="btn btn-light !py-2 !px-4">Sign up</a>
             @endauth
+            </div>
+            <button id="menu-btn" type="button" class="p-2 text-gray-300 md:hidden hover:text-white" aria-label="Menu" aria-expanded="false">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
         </div>
     </nav>
+    <div id="mobile-menu" class="hidden px-5 pb-5 border-t md:hidden border-white/5 bg-[#0f1012]">
+        <ul class="py-3 text-base font-semibold divide-y divide-white/5">
+            <li><a class="block py-3 {{ $isActive('/') ? 'text-white' : 'text-gray-300' }}" href="{{ route('home') }}">Home</a></li>
+            <li><a class="block py-3 {{ $isActive('product') ? 'text-white' : 'text-gray-300' }}" href="{{ route('product') }}">Products</a></li>
+            <li><a class="block py-3 {{ $isActive('about') ? 'text-white' : 'text-gray-300' }}" href="{{ route('about') }}">About</a></li>
+            <li><a class="block py-3 {{ $isActive('contact') ? 'text-white' : 'text-gray-300' }}" href="{{ route('contact') }}">Contact</a></li>
+            @auth
+                <li><a class="block py-3 text-gray-300" href="{{ route('dashboard') }}">{{ auth()->user()->user_type === 'admin' ? 'Admin' : 'My Account' }}</a></li>
+            @endauth
+        </ul>
+        @auth
+            <form method="POST" action="{{ route('logout') }}">@csrf
+                <button type="submit" class="w-full btn btn-ghost">Logout</button>
+            </form>
+        @else
+            <div class="grid grid-cols-2 gap-3">
+                <a href="{{ route('login') }}" class="btn btn-ghost">Login</a>
+                <a href="{{ route('register') }}" class="btn btn-light">Sign up</a>
+            </div>
+        @endauth
+    </div>
 </header>
 
 {{-- Flash messages --}}
@@ -123,6 +150,10 @@
     </div>
     <div class="py-5 text-xs text-center text-gray-500 border-t border-white/5">&copy; {{ date('Y') }} iTrust Mobile. All rights reserved.</div>
 </footer>
+<script>
+    const mb = document.getElementById('menu-btn'), mm = document.getElementById('mobile-menu');
+    mb?.addEventListener('click', () => { const open = mm.classList.toggle('hidden') === false; mb.setAttribute('aria-expanded', open); });
+</script>
 @stack('scripts')
 </body>
 </html>

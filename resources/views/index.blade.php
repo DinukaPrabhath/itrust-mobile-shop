@@ -10,7 +10,7 @@
     <div class="absolute inset-0 bg-gradient-to-t from-[#0f1012] via-[#0f1012]/60 to-[#0f1012]/30"></div>
     <div class="relative z-10 max-w-3xl px-6 text-center">
         <span class="inline-block px-4 py-1.5 mb-6 text-xs font-semibold tracking-widest text-gray-300 uppercase border rounded-full border-white/15 bg-white/5">Certified pre-owned Apple</span>
-        <h1 class="text-5xl font-extrabold leading-tight tracking-tight sm:text-7xl">
+        <h1 class="text-4xl font-extrabold leading-tight tracking-tight sm:text-7xl">
             Premium iPhones.<br><span class="text-gray-400">Honest prices.</span>
         </h1>
         <p class="max-w-xl mx-auto mt-6 text-lg text-gray-300">Buy second-hand iPhones with confidence. Every device is inspected, tested and warrantied.</p>

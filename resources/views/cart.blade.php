@@ -10,16 +10,16 @@
         <div class="grid gap-8 lg:grid-cols-3">
             <div class="space-y-4 lg:col-span-2">
                 @foreach($cartItems as $item)
-                    <div class="flex items-center gap-5 p-4 surface rounded-2xl">
+                    <div class="flex flex-wrap items-center gap-4 p-4 sm:flex-nowrap sm:gap-5 surface rounded-2xl">
                         <img src="{{ asset('storage/' . $item->phone->image) }}" alt="{{ $item->phone->name }}" class="object-contain w-24 h-24 p-2 rounded-xl bg-white/5">
                         <div class="flex-1 min-w-0">
-                            <h3 class="font-bold truncate">{{ $item->phone->name }}</h3>
+                            <h3 class="font-bold break-words">{{ $item->phone->name }}</h3>
                             <p class="text-sm text-gray-400">{{ strtoupper($item->phone->storage) }} &middot; <span class="capitalize">{{ $item->phone->color }}</span></p>
                             <p class="mt-1 text-sm text-gray-400">Qty {{ $item->quantity }}</p>
                         </div>
-                        <div class="text-right">
+                        <div class="flex items-center justify-between w-full pt-3 border-t sm:block sm:w-auto sm:pt-0 sm:border-0 sm:text-right border-white/10">
                             <div class="font-extrabold">LKR {{ number_format($item->phone->price * $item->quantity) }}</div>
-                            <form action="{{ route('cart.remove', $item->id) }}" method="POST" class="mt-2">
+                            <form action="{{ route('cart.remove', $item->id) }}" method="POST" class="sm:mt-2">
                                 @csrf @method('DELETE')
                                 <button class="text-sm text-red-400 hover:text-red-300">Remove</button>
                             </form>

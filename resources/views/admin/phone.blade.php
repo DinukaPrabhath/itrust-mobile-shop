@@ -17,7 +17,7 @@
 @endif
 
 <div class="overflow-x-auto surface rounded-2xl">
-    <table class="w-full text-sm">
+    <table class="w-full text-sm min-w-[720px]">
         <thead><tr class="border-b border-white/5">
             <th class="px-5 py-4">Phone</th><th class="px-5 py-4">Storage</th><th class="px-5 py-4">Colour</th>
             <th class="px-5 py-4">Price</th><th class="px-5 py-4">Description</th><th class="px-5 py-4"></th>
