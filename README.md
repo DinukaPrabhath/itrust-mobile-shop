@@ -1,61 +1,93 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# iTrust Mobile
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+An online marketplace for certified second-hand Apple iPhones, built with **Laravel 12**, **MySQL** and **Tailwind CSS**.
+Customers browse phones, reserve them with a small advance and track their orders; admins manage the phone catalogue and approve orders.
+
+![Home](docs/screenshots/01-home.jpg)
+
+## Features
+
+**Customers**
+- Browse and search the phone catalogue
+- Cart, checkout with an advance-payment reservation, order history with a verification code
+- Register, login, password reset, profile management
+
+**Admin**
+- Dashboard with revenue, order and stock statistics
+- Add, edit and delete phones (with image upload)
+- Review and approve customer orders (filter by status)
+- Admin-only access enforced by middleware
+
+**General**
+- Fully responsive (desktop, tablet and phone) with a mobile menu
+- Dark, consistent design across the shop, account and admin areas
+
+## Screenshots
+
+### Shop
+| Products | About |
+|---|---|
+| ![Products](docs/screenshots/03-products.jpg) | ![About](docs/screenshots/04-about.jpg) |
+
+| Cart | Checkout |
+|---|---|
+| ![Cart](docs/screenshots/08-cart.jpg) | ![Checkout](docs/screenshots/09-checkout.jpg) |
+
+| My orders | Account |
+|---|---|
+| ![My orders](docs/screenshots/10-my-orders.jpg) | ![Account](docs/screenshots/11-account.jpg) |
+
+| Login | Register |
+|---|---|
+| ![Login](docs/screenshots/06-login.jpg) | ![Register](docs/screenshots/07-register.jpg) |
+
+### Admin
+| Dashboard | Orders |
+|---|---|
+| ![Admin dashboard](docs/screenshots/13-admin-dashboard.jpg) | ![Admin orders](docs/screenshots/14-admin-orders.jpg) |
+
+| Phones | Edit phone |
+|---|---|
+| ![Admin phones](docs/screenshots/15-admin-phones.jpg) | ![Edit phone](docs/screenshots/16-admin-edit-phone.jpg) |
+
+### Mobile
+<p>
+  <img src="docs/screenshots/m1-home.jpg" width="19%" alt="Mobile home">
+  <img src="docs/screenshots/m2-menu.jpg" width="19%" alt="Mobile menu">
+  <img src="docs/screenshots/m3-products.jpg" width="19%" alt="Mobile products">
+  <img src="docs/screenshots/m4-cart.jpg" width="19%" alt="Mobile cart">
+  <img src="docs/screenshots/m5-admin.jpg" width="19%" alt="Mobile admin">
 </p>
 
-## About Laravel
+> Customer names in the admin screenshots are anonymised.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Run locally
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Requirements: PHP 8.2+, Composer, MySQL (for example XAMPP).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```bash
+composer install
+cp .env.example .env          # then set DB_DATABASE, DB_USERNAME, DB_PASSWORD
+php artisan key:generate
+php artisan migrate           # or import your own SQL dump
+php artisan storage:link
+php artisan serve
+```
 
-## Learning Laravel
+Open http://127.0.0.1:8000. To make an account an admin, set its `user_type` column to `admin` in the `users` table.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Static frontend (no backend)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+`frontend/` is a backend-free copy of the shop (cart and orders are kept in the browser's localStorage), ready to host on any static host such as Vercel.
+Rebuild it from the running app with:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+php artisan serve --port=8000
+python frontend-build/build.py
+```
 
-## Laravel Sponsors
+On Vercel, import the repository and set the **Root Directory** to `frontend`.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Tech stack
 
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Laravel 12 · PHP 8.2 · MySQL · Blade · Tailwind CSS · Vanilla JavaScript
