@@ -1,0 +1,14 @@
+.git
+.vs
+.env
+vendor
+node_modules
+public/hot
+public/build
+public/storage
+public/videos/15intro.mp4
+public/videos/apple.mp4.mp4
+storage/logs/*
+storage/framework/views/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
